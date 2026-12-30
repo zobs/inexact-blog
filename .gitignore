@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules/
+_site/
+
+# Temporary WordPress migration files & local comment archive
+*.xml
+migrate.js
+migrate.py
+comments-archive.md
+comments-archive.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: Crosswords
+description: Original crosswords from Inexact Puzzles.
+permalink: /category/crosswords/
+---
+<header class="section-header">
+  <h1 class="section-title">Crosswords</h1>
+  <p class="section-desc">Original crossword puzzles from Inexact Puzzles.</p>
+  <a class="section-feed-link" href="/crosswords/rss.xml">Crosswords RSS Feed</a>
+</header>
+
+{% set postsList = collections.crosswords | reverse %}
+{% set highlightFirst = false %}
+{% include "partials/post-list.njk" %}

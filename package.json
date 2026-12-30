@@ -1,0 +1,15 @@
+{
+  "name": "inexact-blog",
+  "version": "1.0.0",
+  "description": "Inexact Puzzles blog built with Eleventy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx @11ty/eleventy --serve",
+    "build": "npx @11ty/eleventy"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-plugin-rss": "^2.0.3"
+  }
+}

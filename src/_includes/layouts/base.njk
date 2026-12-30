@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="{{ metadata.language or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- STAGING ONLY: Remove this robots meta tag when cutting over from blog2.inexactpuzzles.com to blog.inexactpuzzles.com -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>{% if title %}{{ title }} – {{ metadata.title }}{% else %}{{ metadata.title }}{% endif %}</title>
+  <meta name="description" content="{{ description or metadata.description }}">
+
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ metadata.title }} – All Posts" href="/rss.xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ metadata.title }} – Crosswords" href="/crosswords/rss.xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ metadata.title }} – Blog" href="/blog/rss.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body id="top">
+  <div class="page-wrap">
+    <header class="site-header">
+      <a class="site-logo-link" href="/" aria-label="{{ metadata.title }} Home">
+        <img class="site-logo" src="/assets/images/logo.png" alt="{{ metadata.title }}" width="744" height="203">
+      </a>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Toggle navigation">
+        Menu ▾
+      </button>
+      <ul id="main-menu" class="nav-list">
+        <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="/crosswords/" {% if page.url == "/crosswords/" or page.url == "/category/crosswords/" %}aria-current="page"{% endif %}>Crosswords</a></li>
+        <li><a href="/blog/" {% if page.url == "/blog/" or page.url == "/category/puzzles/" %}aria-current="page"{% endif %}>Blog</a></li>
+        <li><a href="/about/" {% if page.url == "/about/" %}aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/contact/" {% if page.url == "/contact/" %}aria-current="page"{% endif %}>Contact</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      {{ content | safe }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">&copy; {{ "" | currentYear }} {{ metadata.title }}</p>
+        <p class="footer-feeds">
+          RSS:
+          <a href="/rss.xml">All Posts</a> ·
+          <a href="/crosswords/rss.xml">Crosswords</a> ·
+          <a href="/blog/rss.xml">Blog</a>
+        </p>
+        <p class="footer-top">
+          <a href="#top">Back to top ↑</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.querySelector(".nav-toggle");
+      var menu = document.getElementById("main-menu");
+      if (!btn || !menu) return;
+      btn.addEventListener("click", function () {
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        menu.classList.toggle("is-open", !expanded);
+      });
+    })();
+  </script>
+</body>
+</html>

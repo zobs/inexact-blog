@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: Puzzles
+description: Puzzlehunt recaps and puzzle posts from Inexact Puzzles.
+permalink: /category/puzzles/
+---
+<header class="section-header">
+  <h1 class="section-title">Puzzles</h1>
+  <p class="section-desc">Puzzlehunt recaps and puzzle posts.</p>
+  <a class="section-feed-link" href="/blog/rss.xml">Blog RSS Feed</a>
+</header>
+
+{% set postsList = collections.puzzles | reverse %}
+{% set highlightFirst = false %}
+{% include "partials/post-list.njk" %}

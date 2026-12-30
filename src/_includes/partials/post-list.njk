@@ -1,0 +1,32 @@
+{% if postsList.length %}
+<div class="post-list">
+  {% for post in postsList %}
+  {% set cat = post.data.tags | primaryCategory %}
+  <article class="post-card {% if loop.first and highlightFirst %}post-card--featured{% else %}post-card--list{% endif %}">
+    <header class="post-header">
+      <div class="post-categories">
+        <a href="{{ cat.url }}">{{ cat.label }}</a>
+      </div>
+      <h2 class="post-title">
+        <a href="{{ post.url }}">{{ post.data.title }}</a>
+      </h2>
+      <div class="border-divider" aria-hidden="true"></div>
+      <div class="post-meta">
+        <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+      </div>
+    </header>
+
+    {% set excerpt = post | plainExcerpt %}
+    {% if excerpt %}
+    <p class="post-excerpt">{{ excerpt }}</p>
+    {% endif %}
+
+    <div class="read-more">
+      <a href="{{ post.url }}">{% if loop.first and highlightFirst %}Continue Reading{% else %}Read More{% endif %}</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">No posts yet.</p>
+{% endif %}

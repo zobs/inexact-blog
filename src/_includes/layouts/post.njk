@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+---
+{% set cat = tags | primaryCategory %}
+{% set visibleTags = tags | displayTags %}
+{% set prevPost = collections.allPosts | getPreviousCollectionItem(page) %}
+{% set nextPost = collections.allPosts | getNextCollectionItem(page) %}
+
+<article class="single-post">
+  <header class="post-header">
+    <div class="post-categories">
+      <a href="{{ cat.url }}">{{ cat.label }}</a>
+    </div>
+    <h1 class="post-title">{{ title }}</h1>
+    <div class="border-divider" aria-hidden="true"></div>
+    <div class="post-meta">
+      <time datetime="{{ date | htmlDateString }}">{{ date | readableDate }}</time>
+    </div>
+  </header>
+
+  <div class="post-body">
+    {{ content | safe }}
+  </div>
+
+  {% if visibleTags.length %}
+  <footer class="post-footer">
+    <div class="post-tags">
+      {% for tag in visibleTags %}
+      <span class="post-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  </footer>
+  {% endif %}
+
+  {% if prevPost or nextPost %}
+  <nav class="single-navigation" aria-label="Post navigation">
+    <div class="nav-prev">
+      {% if prevPost %}
+      <span class="nav-label">← Older Post</span>
+      <a href="{{ prevPost.url }}">{{ prevPost.data.title }}</a>
+      {% endif %}
+    </div>
+    <div class="nav-next">
+      {% if nextPost %}
+      <span class="nav-label">Newer Post →</span>
+      <a href="{{ nextPost.url }}">{{ nextPost.data.title }}</a>
+      {% endif %}
+    </div>
+  </nav>
+  {% endif %}
+</article>

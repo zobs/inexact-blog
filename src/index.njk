@@ -1,0 +1,7 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{% set postsList = collections.allPosts | reverse %}
+{% set highlightFirst = true %}
+{% include "partials/post-list.njk" %}

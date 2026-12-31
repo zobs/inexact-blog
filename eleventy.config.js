@@ -78,6 +78,12 @@ export default function (eleventyConfig) {
     return d.toISOString().slice(0, 10);
   });
 
+  eleventyConfig.addFilter("rfc822UtcDate", (dateObj) => {
+    if (!dateObj) return "";
+    const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+    return d.toUTCString();
+  });
+
   eleventyConfig.addFilter("plainExcerpt", (post, maxLength = 240) => {
     if (!post) return "";
     const explicit = post.data?.description;

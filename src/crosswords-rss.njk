@@ -11,7 +11,7 @@ eleventyExcludeFromCollections: true
     <description>Original crosswords from {{ metadata.title }}.</description>
     <language>{{ metadata.language }}</language>
     {%- if collections.crosswords.length %}
-    <lastBuildDate>{{ collections.crosswords | getNewestCollectionItemDate | dateToRfc822 }}</lastBuildDate>
+    <lastBuildDate>{{ collections.crosswords | getNewestCollectionItemDate | rfc822UtcDate }}</lastBuildDate>
     {%- endif %}
     {%- for post in collections.crosswords | reverse %}
     {%- set absolutePostUrl = post.url | absoluteUrl(metadata.url) %}
@@ -19,7 +19,7 @@ eleventyExcludeFromCollections: true
       <title>{{ post.data.title }}</title>
       <link>{{ absolutePostUrl }}</link>
       <description>{{ post | plainExcerpt }}</description>
-      <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
+      <pubDate>{{ post.date | rfc822UtcDate }}</pubDate>
       <guid isPermaLink="true">{{ absolutePostUrl }}</guid>
     </item>
     {%- endfor %}

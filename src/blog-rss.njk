@@ -11,7 +11,7 @@ eleventyExcludeFromCollections: true
     <description>Puzzlehunt recaps and blog posts from {{ metadata.title }}.</description>
     <language>{{ metadata.language }}</language>
     {%- if collections.blogPosts.length %}
-    <lastBuildDate>{{ collections.blogPosts | getNewestCollectionItemDate | dateToRfc822 }}</lastBuildDate>
+    <lastBuildDate>{{ collections.blogPosts | getNewestCollectionItemDate | rfc822UtcDate }}</lastBuildDate>
     {%- endif %}
     {%- for post in collections.blogPosts | reverse %}
     {%- set absolutePostUrl = post.url | absoluteUrl(metadata.url) %}
@@ -19,7 +19,7 @@ eleventyExcludeFromCollections: true
       <title>{{ post.data.title }}</title>
       <link>{{ absolutePostUrl }}</link>
       <description>{{ post | plainExcerpt }}</description>
-      <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
+      <pubDate>{{ post.date | rfc822UtcDate }}</pubDate>
       <guid isPermaLink="true">{{ absolutePostUrl }}</guid>
     </item>
     {%- endfor %}
